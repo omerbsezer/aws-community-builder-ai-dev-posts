@@ -1,4 +1,4 @@
-# aws-community-builder-ai-dev-posts
+# AWS-Community-Builder-AI-Dev-Posts
 AWS Community Builder in AI, Blog Post Implementations
 
 ## Blog Profiles
