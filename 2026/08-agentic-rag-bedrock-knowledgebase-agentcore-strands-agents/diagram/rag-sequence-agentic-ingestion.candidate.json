@@ -1,0 +1,268 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Agentic RAG \u00b7 Ingestion",
+    "output": "agents/aws_strands/09-agentic-rag-bedrock-knowledgebase-agentcore-strands-agents/diagram/rag-sequence-agentic-ingestion.html",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/omerbsezer/Fast-LLM-Agent-MCP.git",
+      "revision": "437aa6c46252dfb4f78a356bef569ce99de4834d"
+    }
+  },
+  "participants": [
+    {
+      "id": "user",
+      "type": "external",
+      "label": "User",
+      "sublabel": "browser"
+    },
+    {
+      "id": "app",
+      "type": "frontend",
+      "label": "Streamlit",
+      "sublabel": "app.py",
+      "sources": [
+        {
+          "path": "agents/aws_strands/09-agentic-rag-bedrock-knowledgebase-agentcore-strands-agents/app/app.py",
+          "line": 38,
+          "end_line": 46
+        },
+        {
+          "path": "agents/aws_strands/09-agentic-rag-bedrock-knowledgebase-agentcore-strands-agents/app/app.py",
+          "line": 48,
+          "end_line": 62
+        },
+        {
+          "path": "agents/aws_strands/09-agentic-rag-bedrock-knowledgebase-agentcore-strands-agents/app/utils/bedrock_ops.py",
+          "line": 9,
+          "end_line": 26
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "type": "database",
+      "label": "S3",
+      "sublabel": "docs bucket",
+      "sources": [
+        {
+          "path": "agents/aws_strands/09-agentic-rag-bedrock-knowledgebase-agentcore-strands-agents/terraform/s3.tf",
+          "line": 1,
+          "end_line": 3
+        },
+        {
+          "path": "agents/aws_strands/09-agentic-rag-bedrock-knowledgebase-agentcore-strands-agents/app/utils/s3_ops.py",
+          "line": 4,
+          "end_line": 8
+        }
+      ]
+    },
+    {
+      "id": "kb",
+      "type": "cloud",
+      "label": "Knowledge Base",
+      "sublabel": "Bedrock",
+      "sources": [
+        {
+          "path": "agents/aws_strands/09-agentic-rag-bedrock-knowledgebase-agentcore-strands-agents/terraform/bedrock_kb.tf",
+          "line": 7,
+          "end_line": 37
+        },
+        {
+          "path": "agents/aws_strands/09-agentic-rag-bedrock-knowledgebase-agentcore-strands-agents/terraform/bedrock_kb.tf",
+          "line": 39,
+          "end_line": 59
+        }
+      ]
+    },
+    {
+      "id": "embed",
+      "type": "cloud",
+      "label": "Embedding",
+      "sublabel": "Titan v2",
+      "sources": [
+        {
+          "path": "agents/aws_strands/09-agentic-rag-bedrock-knowledgebase-agentcore-strands-agents/terraform/variables.tf",
+          "line": 19,
+          "end_line": 29
+        },
+        {
+          "path": "agents/aws_strands/09-agentic-rag-bedrock-knowledgebase-agentcore-strands-agents/terraform/bedrock_kb.tf",
+          "line": 14,
+          "end_line": 19
+        }
+      ]
+    },
+    {
+      "id": "os",
+      "type": "database",
+      "label": "OpenSearch",
+      "sublabel": "vector index",
+      "sources": [
+        {
+          "path": "agents/aws_strands/09-agentic-rag-bedrock-knowledgebase-agentcore-strands-agents/terraform/opensearch.tf",
+          "line": 25,
+          "end_line": 33
+        },
+        {
+          "path": "agents/aws_strands/09-agentic-rag-bedrock-knowledgebase-agentcore-strands-agents/terraform/opensearch.tf",
+          "line": 70,
+          "end_line": 91
+        }
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "from": 158,
+      "to": 240,
+      "label": "1 \u00b7 Upload"
+    },
+    {
+      "from": 244,
+      "to": 344,
+      "label": "2 \u00b7 Sync"
+    },
+    {
+      "from": 348,
+      "to": 536,
+      "label": "3 \u00b7 Async ingestion job"
+    },
+    {
+      "from": 540,
+      "to": 620,
+      "label": "4 \u00b7 Status"
+    }
+  ],
+  "messages": [
+    {
+      "from": "user",
+      "to": "app",
+      "y": 170,
+      "label": "upload files",
+      "variant": "default"
+    },
+    {
+      "from": "app",
+      "to": "s3",
+      "y": 198,
+      "label": "upload_fileobj",
+      "variant": "emphasis"
+    },
+    {
+      "from": "s3",
+      "to": "app",
+      "y": 226,
+      "label": "object key",
+      "variant": "return"
+    },
+    {
+      "from": "user",
+      "to": "app",
+      "y": 254,
+      "label": "click Sync Knowledge Base",
+      "variant": "default"
+    },
+    {
+      "from": "app",
+      "to": "kb",
+      "y": 282,
+      "label": "start_ingestion_job",
+      "variant": "emphasis",
+      "note": "job runs asynchronously"
+    },
+    {
+      "from": "kb",
+      "to": "app",
+      "y": 330,
+      "label": "ingestionJobId",
+      "variant": "return"
+    },
+    {
+      "from": "kb",
+      "to": "s3",
+      "y": 358,
+      "label": "read documents",
+      "variant": "default"
+    },
+    {
+      "from": "s3",
+      "to": "kb",
+      "y": 386,
+      "label": "objects",
+      "variant": "return",
+      "note": "split into FIXED_SIZE chunks with overlap"
+    },
+    {
+      "from": "kb",
+      "to": "embed",
+      "y": 434,
+      "label": "embed each chunk",
+      "variant": "default"
+    },
+    {
+      "from": "embed",
+      "to": "kb",
+      "y": 462,
+      "label": "1024-d vectors",
+      "variant": "return"
+    },
+    {
+      "from": "kb",
+      "to": "os",
+      "y": 490,
+      "label": "store vector + text chunk",
+      "variant": "emphasis",
+      "note": "faiss k-NN index"
+    },
+    {
+      "from": "app",
+      "to": "kb",
+      "y": 550,
+      "label": "get_ingestion_job",
+      "variant": "default"
+    },
+    {
+      "from": "kb",
+      "to": "app",
+      "y": 578,
+      "label": "status COMPLETE / FAILED",
+      "variant": "return"
+    },
+    {
+      "from": "app",
+      "to": "user",
+      "y": 606,
+      "label": "show job status",
+      "variant": "return"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "violet",
+      "title": "Run once per document set",
+      "items": [
+        "Documents are chunked and embedded at sync time",
+        "Queries later embed only the question"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Asynchronous job",
+      "items": [
+        "start_ingestion_job returns a job id immediately",
+        "The app re-reads job status on each Streamlit rerun",
+        "FAILED jobs show their failure reasons"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Shared index",
+      "items": [
+        "Simple RAG and Agentic RAG read the same OpenSearch index"
+      ]
+    }
+  ]
+}

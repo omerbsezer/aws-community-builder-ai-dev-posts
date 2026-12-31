@@ -1,0 +1,287 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Agentic RAG \u00b7 Query",
+    "output": "agents/aws_strands/09-agentic-rag-bedrock-knowledgebase-agentcore-strands-agents/diagram/rag-sequence-agentic-query.html",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/omerbsezer/Fast-LLM-Agent-MCP.git",
+      "revision": "437aa6c46252dfb4f78a356bef569ce99de4834d"
+    }
+  },
+  "participants": [
+    {
+      "id": "user",
+      "type": "external",
+      "label": "User",
+      "sublabel": "browser"
+    },
+    {
+      "id": "app",
+      "type": "frontend",
+      "label": "Streamlit",
+      "sublabel": "app.py",
+      "sources": [
+        {
+          "path": "agents/aws_strands/09-agentic-rag-bedrock-knowledgebase-agentcore-strands-agents/app/app.py",
+          "line": 66,
+          "end_line": 93
+        },
+        {
+          "path": "agents/aws_strands/09-agentic-rag-bedrock-knowledgebase-agentcore-strands-agents/app/utils/agentcore_ops.py",
+          "line": 12,
+          "end_line": 45
+        }
+      ]
+    },
+    {
+      "id": "agent",
+      "type": "backend",
+      "label": "Strands Agent",
+      "sublabel": "AgentCore Runtime",
+      "sources": [
+        {
+          "path": "agents/aws_strands/09-agentic-rag-bedrock-knowledgebase-agentcore-strands-agents/agent/agent.py",
+          "line": 67,
+          "end_line": 101
+        },
+        {
+          "path": "agents/aws_strands/09-agentic-rag-bedrock-knowledgebase-agentcore-strands-agents/agent/agent.py",
+          "line": 104,
+          "end_line": 135
+        },
+        {
+          "path": "agents/aws_strands/09-agentic-rag-bedrock-knowledgebase-agentcore-strands-agents/agent/agent.py",
+          "line": 138,
+          "end_line": 165
+        }
+      ]
+    },
+    {
+      "id": "llm",
+      "type": "cloud",
+      "label": "LLM",
+      "sublabel": "Claude via Bedrock",
+      "sources": [
+        {
+          "path": "agents/aws_strands/09-agentic-rag-bedrock-knowledgebase-agentcore-strands-agents/terraform/variables.tf",
+          "line": 31,
+          "end_line": 35
+        },
+        {
+          "path": "agents/aws_strands/09-agentic-rag-bedrock-knowledgebase-agentcore-strands-agents/agent/agent.py",
+          "line": 140,
+          "end_line": 145
+        }
+      ]
+    },
+    {
+      "id": "kb",
+      "type": "cloud",
+      "label": "Knowledge Base",
+      "sublabel": "Bedrock",
+      "sources": [
+        {
+          "path": "agents/aws_strands/09-agentic-rag-bedrock-knowledgebase-agentcore-strands-agents/terraform/bedrock_kb.tf",
+          "line": 7,
+          "end_line": 37
+        },
+        {
+          "path": "agents/aws_strands/09-agentic-rag-bedrock-knowledgebase-agentcore-strands-agents/terraform/bedrock_kb.tf",
+          "line": 39,
+          "end_line": 59
+        }
+      ]
+    },
+    {
+      "id": "os",
+      "type": "database",
+      "label": "OpenSearch",
+      "sublabel": "vector index",
+      "sources": [
+        {
+          "path": "agents/aws_strands/09-agentic-rag-bedrock-knowledgebase-agentcore-strands-agents/terraform/opensearch.tf",
+          "line": 25,
+          "end_line": 33
+        },
+        {
+          "path": "agents/aws_strands/09-agentic-rag-bedrock-knowledgebase-agentcore-strands-agents/terraform/opensearch.tf",
+          "line": 70,
+          "end_line": 91
+        },
+        {
+          "path": "agents/aws_strands/09-agentic-rag-bedrock-knowledgebase-agentcore-strands-agents/terraform/variables.tf",
+          "line": 19,
+          "end_line": 29
+        }
+      ]
+    },
+    {
+      "id": "rr",
+      "type": "cloud",
+      "label": "Reranker",
+      "sublabel": "rerank-v1",
+      "sources": [
+        {
+          "path": "agents/aws_strands/09-agentic-rag-bedrock-knowledgebase-agentcore-strands-agents/terraform/bedrock_kb.tf",
+          "line": 4
+        },
+        {
+          "path": "agents/aws_strands/09-agentic-rag-bedrock-knowledgebase-agentcore-strands-agents/agent/agent.py",
+          "line": 37,
+          "end_line": 51
+        }
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "from": 158,
+      "to": 240,
+      "label": "1 \u00b7 Invoke"
+    },
+    {
+      "from": 244,
+      "to": 408,
+      "label": "2 \u00b7 retrieve_kb"
+    },
+    {
+      "from": 412,
+      "to": 490,
+      "label": "3 \u00b7 critique_context"
+    },
+    {
+      "from": 494,
+      "to": 604,
+      "label": "4 \u00b7 Answer"
+    }
+  ],
+  "messages": [
+    {
+      "from": "user",
+      "to": "app",
+      "y": 170,
+      "label": "ask question (Compare on)",
+      "variant": "default"
+    },
+    {
+      "from": "app",
+      "to": "agent",
+      "y": 198,
+      "label": "invoke_agent_runtime",
+      "variant": "emphasis"
+    },
+    {
+      "from": "agent",
+      "to": "llm",
+      "y": 226,
+      "label": "question + tools",
+      "variant": "default"
+    },
+    {
+      "from": "llm",
+      "to": "agent",
+      "y": 254,
+      "label": "call retrieve_kb(query)",
+      "variant": "return"
+    },
+    {
+      "from": "agent",
+      "to": "kb",
+      "y": 282,
+      "label": "retrieve",
+      "variant": "emphasis"
+    },
+    {
+      "from": "kb",
+      "to": "os",
+      "y": 310,
+      "label": "embed query + k-NN",
+      "variant": "default"
+    },
+    {
+      "from": "os",
+      "to": "kb",
+      "y": 338,
+      "label": "top 20 chunks",
+      "variant": "return"
+    },
+    {
+      "from": "kb",
+      "to": "rr",
+      "y": 366,
+      "label": "rerank 20 \u2192 5",
+      "variant": "default"
+    },
+    {
+      "from": "kb",
+      "to": "agent",
+      "y": 394,
+      "label": "5 best chunks",
+      "variant": "return"
+    },
+    {
+      "from": "agent",
+      "to": "llm",
+      "y": 422,
+      "label": "critique_context",
+      "variant": "default"
+    },
+    {
+      "from": "llm",
+      "to": "agent",
+      "y": 450,
+      "label": "sufficient / missing",
+      "variant": "return",
+      "note": "if not: retrieve again (max 3)"
+    },
+    {
+      "from": "agent",
+      "to": "llm",
+      "y": 506,
+      "label": "write final answer",
+      "variant": "emphasis"
+    },
+    {
+      "from": "llm",
+      "to": "agent",
+      "y": 534,
+      "label": "answer + source URIs",
+      "variant": "return"
+    },
+    {
+      "from": "agent",
+      "to": "app",
+      "y": 562,
+      "label": "answer + citations + trace",
+      "variant": "return"
+    },
+    {
+      "from": "app",
+      "to": "user",
+      "y": 590,
+      "label": "show answer + trace",
+      "variant": "return"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "amber",
+      "title": "Retrieval",
+      "items": [
+        "KB embeds the query (Titan v2), over-fetches 20, reranker keeps 5",
+        "Reranking is skipped when RERANK_MODEL_ARN is empty"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Agent loop",
+      "items": [
+        "The LLM decides when to retrieve again; code caps it at 3",
+        "Runs on AgentCore only when Compare is ticked"
+      ]
+    }
+  ]
+}
